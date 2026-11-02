@@ -16,6 +16,9 @@ from .datacenters import DatacentersClient
 from .firewalls import FirewallsClient
 from .floating_ips import FloatingIPsClient
 from .images import ImagesClient
+from .inference_models import InferenceModelsClient
+from .inference_token_types import InferenceTokenTypesClient
+from .inference_tokens import InferenceTokensClient
 from .isos import IsosClient
 from .load_balancer_types import LoadBalancerTypesClient
 from .load_balancers import LoadBalancersClient
@@ -287,6 +290,24 @@ class Client:
         """StorageBoxesClient Instance
 
         :type: :class:`StorageBoxesClient <hcloud.storage_boxes.client.StorageBoxesClient>`
+        """
+
+        self.inference_models = InferenceModelsClient(self)
+        """InferenceModelsClient Instance
+
+        :type: :class:`InferenceModelsClient <hcloud.inference_models.client.InferenceModelsClient>`
+        """
+
+        self.inference_token_types = InferenceTokenTypesClient(self)
+        """InferenceTokenTypesClient Instance
+
+        :type: :class:`InferenceTokenTypesClient <hcloud.inference_token_types.client.InferenceTokenTypesClient>`
+        """
+
+        self.inference_tokens = InferenceTokensClient(self)
+        """InferenceTokensClient Instance
+
+        :type: :class:`InferenceTokensClient <hcloud.inference_tokens.client.InferenceTokensClient>`
         """
 
     def request(  # type: ignore[no-untyped-def]
