@@ -279,7 +279,7 @@ class BoundServer(BoundModelBase[Server], Server):
     def reboot(self) -> BoundAction:
         """Reboots a server gracefully by sending an ACPI request.
 
-        The returned action finishes when the request has been sent. Waiting
+        The returned action finishes when the ACPI request has been sent. Waiting
         for it does not guarantee that the guest operating system has rebooted
         or that its services are ready. The guest may ignore ACPI requests.
 
@@ -297,7 +297,7 @@ class BoundServer(BoundModelBase[Server], Server):
     def shutdown(self) -> BoundAction:
         """Shuts down a server gracefully by sending an ACPI shutdown request.
 
-        The returned action finishes when the request has been sent, not when
+        The returned action finishes when the ACPI request has been sent, not when
         the guest operating system has stopped. After waiting for the action,
         reload the server and poll its status until it is ``off`` before an
         operation that requires a stopped server. The guest may ignore ACPI,
@@ -871,7 +871,7 @@ class ServersClient(
     def reboot(self, server: Server | BoundServer) -> BoundAction:
         """Reboots a server gracefully by sending an ACPI request.
 
-        The returned action finishes when the request has been sent. Waiting
+        The returned action finishes when the ACPI request has been sent. Waiting
         for it does not guarantee that the guest operating system has rebooted
         or that its services are ready. The guest may ignore ACPI requests.
 
@@ -899,7 +899,7 @@ class ServersClient(
     def shutdown(self, server: Server | BoundServer) -> BoundAction:
         """Shuts down a server gracefully by sending an ACPI shutdown request.
 
-        The returned action finishes when the request has been sent, not when
+        The returned action finishes when the ACPI request has been sent, not when
         the guest operating system has stopped. After waiting for the action,
         reload the server and poll its status until it is ``off`` before an
         operation that requires a stopped server. The guest may ignore ACPI,
