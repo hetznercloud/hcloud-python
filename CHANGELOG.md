@@ -1,5 +1,25 @@
 # Changelog
 
+## [v2.28.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v2.28.0)
+
+[Compare to previous version](https://github.com/hetznercloud/hcloud-python/compare/v2.27.0...v2.28.0)
+
+### New Inference API
+
+The new [Hetzner Inference management API](https://docs.hetzner.cloud/reference/hetzner#tag/inference-tokens) is now generally available. It provides endpoints for creating and managing Inference Tokens and listing available models.
+
+To use the Hetzner Inference API itself, you must use `inference.hetzner.com` as explained in the article [Getting started with the Inference API](https://docs.hetzner.com/ai/inference-api/getting-started/quickstart/#step-2-store-the-inference-token).
+
+Support for the Inference management API in hcloud-python is released as experimental, see the [experimental tracking issue](https://github.com/hetznercloud/hcloud-python/issues/719) for details.
+
+More information can be found in the [changelog](https://docs.hetzner.cloud/changelog#2026-12-01-inference-api).
+
+### Features
+
+- drop support for python 3.10 (#706) ([605a260](https://github.com/hetznercloud/hcloud-python/commit/605a2602f753760977b224a404a7a5aba46d6d09))
+- support python 3.15 (#709) ([62cbd25](https://github.com/hetznercloud/hcloud-python/commit/62cbd25d87ae91dcae89633764484f1bae795269))
+- add experimental support for the Inference API (#720) ([f4aceb6](https://github.com/hetznercloud/hcloud-python/commit/f4aceb6f31bb0fe6830a900f2e06bbfdeeabf3c4))
+
 ## [v2.27.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v2.27.0)
 
 [Compare to previous version](https://github.com/hetznercloud/hcloud-python/compare/v2.26.0...v2.27.0)
