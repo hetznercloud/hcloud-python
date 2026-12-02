@@ -42,3 +42,4 @@ Other
 
    api.helpers
    api.deprecation
+   api.prices
