@@ -40,7 +40,7 @@ setup(
     ],
     extras_require={
         "docs": [
-            "sphinx>=9,<9.2",
+            "sphinx>=9,<9.3",
             "sphinx-rtd-theme>=3,<3.2",
             "myst-parser>=5,<5.3",
             "watchdog>=7,<7.2",
