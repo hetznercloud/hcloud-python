@@ -46,7 +46,7 @@ setup(
             "watchdog>=7,<7.2",
         ],
         "test": [
-            "coverage>=7.17,<7.18",
+            "coverage>=7.18,<7.19",
             "pylint>=4,<4.2",
             "pytest>=9,<9.3",
             "pytest-cov>=7,<7.2",
