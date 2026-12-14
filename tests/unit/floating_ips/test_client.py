@@ -101,7 +101,12 @@ class TestFloatingIPsClient:
 
     @pytest.mark.parametrize(
         "params",
-        [{"label_selector": "label1", "page": 1, "per_page": 10}, {"name": ""}, {}],
+        [
+            {"label_selector": "label1", "page": 1, "per_page": 10},
+            {"name": ""},
+            {"ip": "131.232.99.1"},
+            {},
+        ],
     )
     def test_get_list(
         self,

@@ -235,6 +235,7 @@ class FloatingIPsClient(
         page: int | None = None,
         per_page: int | None = None,
         name: str | None = None,
+        ip: str | None = None,
     ) -> FloatingIPsPageResult:
         """Get a list of floating ips from this account
 
@@ -246,6 +247,8 @@ class FloatingIPsClient(
                Specifies how many results are returned by page
         :param name: str (optional)
                Can be used to filter networks by their name.
+        :param ip: str (optional)
+               Can be used to filter resources by their ip. The response will only contain the resources matching the specified ip.
         :return: (List[:class:`BoundFloatingIP <hcloud.floating_ips.client.BoundFloatingIP>`], :class:`Meta <hcloud.core.domain.Meta>`)
         """
         params: dict[str, Any] = {}
@@ -258,6 +261,8 @@ class FloatingIPsClient(
             params["per_page"] = per_page
         if name is not None:
             params["name"] = name
+        if ip is not None:
+            params["ip"] = ip
 
         response = self._client.request(url=self._base_url, method="GET", params=params)
         floating_ips = [
