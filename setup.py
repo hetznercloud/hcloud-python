@@ -47,7 +47,7 @@ setup(
         ],
         "test": [
             "coverage>=7.18,<7.19",
-            "pylint>=4,<4.2",
+            "pylint>=4,<4.3",
             "pytest>=9,<9.3",
             "pytest-cov>=7,<7.2",
             "mypy>=2.4,<2.5",
