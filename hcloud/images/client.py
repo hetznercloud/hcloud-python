@@ -259,7 +259,7 @@ class ImagesClient(
         if per_page is not None:
             params["per_page"] = per_page
         if status is not None:
-            params["status"] = per_page
+            params["status"] = status
         if include_deprecated is not None:
             params["include_deprecated"] = include_deprecated
         response = self._client.request(url=self._base_url, method="GET", params=params)
