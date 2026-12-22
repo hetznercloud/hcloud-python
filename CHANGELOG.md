@@ -1,5 +1,17 @@
 # Changelog
 
+## [v2.29.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v2.29.0)
+
+[Compare to previous version](https://github.com/hetznercloud/hcloud-python/compare/v2.28.0...v2.29.0)
+
+### Features
+
+- add filter by ip param to `get_list` in Floating IP resource. (#724) ([eed888f](https://github.com/hetznercloud/hcloud-python/commit/eed888ff9e1326a0463a26bafa57bec844d7d897))
+
+### Bug Fixes
+
+- pass status filters to image list requests (#731) ([6be6748](https://github.com/hetznercloud/hcloud-python/commit/6be67487a1a338e9b13b463e19c1e96d900a7b06))
+
 ## [v2.28.0](https://github.com/hetznercloud/hcloud-python/releases/tag/v2.28.0)
 
 [Compare to previous version](https://github.com/hetznercloud/hcloud-python/compare/v2.27.0...v2.28.0)
