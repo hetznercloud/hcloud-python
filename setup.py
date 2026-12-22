@@ -50,7 +50,7 @@ setup(
             "pylint>=4,<4.3",
             "pytest>=9,<9.3",
             "pytest-cov>=7,<7.2",
-            "mypy>=2.4,<2.5",
+            "mypy>=2.5,<2.6",
             "types-python-dateutil",
             "types-requests",
         ],
