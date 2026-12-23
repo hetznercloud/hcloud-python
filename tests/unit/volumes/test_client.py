@@ -117,7 +117,13 @@ class TestVolumesClient:
         assert bound_volume2.id == 2
         assert bound_volume2.name == "vault-storage"
 
-    @pytest.mark.parametrize("params", [{"label_selector": "label1"}])
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {"label_selector": "label1"},
+            {"name": "database-storage", "status": ["available"]},
+        ],
+    )
     def test_get_all(
         self,
         request_mock: mock.MagicMock,

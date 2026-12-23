@@ -128,6 +128,7 @@ class TestPlacementGroupsClient:
                 "sort": "id",
                 "label_selector": "key==value",
             },
+            {"type": "spread"},
             {},
         ],
     )

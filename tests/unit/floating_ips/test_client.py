@@ -141,7 +141,14 @@ class TestFloatingIPsClient:
         assert bound_floating_ip2.id == 4712
         assert bound_floating_ip2.description == "Web Backend"
 
-    @pytest.mark.parametrize("params", [{"label_selector": "label1"}, {}])
+    @pytest.mark.parametrize(
+        "params",
+        [
+            {"label_selector": "label1"},
+            {"name": "Web Frontend", "ip": "131.232.99.1"},
+            {},
+        ],
+    )
     def test_get_all(
         self,
         request_mock: mock.MagicMock,

@@ -276,6 +276,7 @@ class FloatingIPsClient(
         self,
         label_selector: str | None = None,
         name: str | None = None,
+        ip: str | None = None,
     ) -> list[BoundFloatingIP]:
         """Get all floating ips from this account
 
@@ -283,9 +284,16 @@ class FloatingIPsClient(
                Can be used to filter Floating IPs by labels. The response will only contain Floating IPs matching the label selector.able values.
         :param name: str (optional)
                Can be used to filter networks by their name.
+        :param ip: str (optional)
+               Can be used to filter resources by their ip. The response will only contain the resources matching the specified ip.
         :return: List[:class:`BoundFloatingIP <hcloud.floating_ips.client.BoundFloatingIP>`]
         """
-        return self._iter_pages(self.get_list, label_selector=label_selector, name=name)
+        return self._iter_pages(
+            self.get_list,
+            label_selector=label_selector,
+            name=name,
+            ip=ip,
+        )
 
     def get_by_name(self, name: str) -> BoundFloatingIP | None:
         """Get Floating IP by name
