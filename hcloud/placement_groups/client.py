@@ -112,6 +112,7 @@ class PlacementGroupsClient(ResourceClientBase):
         label_selector: str | None = None,
         name: str | None = None,
         sort: list[str] | None = None,
+        type: str | None = None,
     ) -> list[BoundPlacementGroup]:
         """Get all Placement Groups
 
@@ -121,6 +122,8 @@ class PlacementGroupsClient(ResourceClientBase):
                Can be used to filter Placement Groups by their name.
         :param sort: List[str] (optional)
                Choices: id name created (You can add one of ":asc", ":desc" to modify sort order. ( ":asc" is default))
+        :param type: str (optional)
+               Can be used to filter Placement Groups by their type. Choices: spread
         :return: List[:class:`BoundPlacementGroup <hcloud.placement_groups.client.BoundPlacementGroup>`]
         """
         return self._iter_pages(
@@ -128,6 +131,7 @@ class PlacementGroupsClient(ResourceClientBase):
             label_selector=label_selector,
             name=name,
             sort=sort,
+            type=type,
         )
 
     def get_by_name(self, name: str) -> BoundPlacementGroup | None:

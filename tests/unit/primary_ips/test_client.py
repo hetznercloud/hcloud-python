@@ -105,6 +105,7 @@ class TestPrimaryIPsClient:
         [
             {"name": "primary-ip1"},
             {"label_selector": "key=value"},
+            {"ip": "127.0.0.1"},
         ],
     )
     def test_get_all(

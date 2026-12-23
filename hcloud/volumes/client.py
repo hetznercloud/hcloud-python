@@ -219,6 +219,7 @@ class VolumesClient(
         self,
         label_selector: str | None = None,
         status: list[str] | None = None,
+        name: str | None = None,
     ) -> list[BoundVolume]:
         """Get all volumes from this account
 
@@ -226,12 +227,15 @@ class VolumesClient(
                Can be used to filter volumes by labels. The response will only contain volumes matching the label selector.
         :param status: List[str] (optional)
                Can be used to filter volumes by their status. The response will only contain volumes matching the status.
+        :param name: str (optional)
+               Can be used to filter volumes by their name.
         :return: List[:class:`BoundVolume <hcloud.volumes.client.BoundVolume>`]
         """
         return self._iter_pages(
             self.get_list,
             label_selector=label_selector,
             status=status,
+            name=name,
         )
 
     def get_by_name(self, name: str) -> BoundVolume | None:

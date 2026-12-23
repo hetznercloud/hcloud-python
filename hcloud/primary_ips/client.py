@@ -279,6 +279,7 @@ class PrimaryIPsClient(
         self,
         label_selector: str | None = None,
         name: str | None = None,
+        ip: str | None = None,
     ) -> list[BoundPrimaryIP]:
         """Get all primary ips from this account
 
@@ -286,9 +287,16 @@ class PrimaryIPsClient(
                Can be used to filter Primary IPs by labels. The response will only contain Primary IPs matching the label selector.able values.
         :param name: str (optional)
                Can be used to filter networks by their name.
+        :param ip: str (optional)
+               Can be used to filter resources by their ip. The response will only contain the resources matching the specified ip.
         :return: List[:class:`BoundPrimaryIP <hcloud.primary_ips.client.BoundPrimaryIP>`]
         """
-        return self._iter_pages(self.get_list, label_selector=label_selector, name=name)
+        return self._iter_pages(
+            self.get_list,
+            label_selector=label_selector,
+            name=name,
+            ip=ip,
+        )
 
     def get_by_name(self, name: str) -> BoundPrimaryIP | None:
         """Get Primary IP by name
