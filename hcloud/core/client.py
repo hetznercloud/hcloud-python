@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import copy
 import warnings
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, ClassVar, Generic, TypeVar
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, Self, TypeVar
 
 from .domain import BaseDomain
 
@@ -119,6 +120,11 @@ class BoundModelBase(Generic[Domain]):
         :param name: str
         :return:
         """
+        if name == "data_model":
+            # The data model is not set yet when the object is rebuilt without
+            # calling __init__. Looking it up below would recurse without end.
+            raise AttributeError(name)
+
         value = getattr(self.data_model, name)
         if not value and not self.complete:
             self.reload()
@@ -141,6 +147,24 @@ class BoundModelBase(Generic[Domain]):
         # models, as they will generate a lot of API call trying to print all the fields
         # of the model.
         return object.__repr__(self)
+
+    def __copy__(self) -> Self:
+        # The default implementation reads every property of the model through
+        # __getattr__, which fetches an incomplete model from the API and stores the
+        # values on the copy itself, next to the data model.
+        result = self.__class__.__new__(self.__class__)
+        result.__dict__.update(self.__dict__)
+        return result
+
+    def __deepcopy__(self, memo: dict[int, Any]) -> Self:
+        result = self.__class__.__new__(self.__class__)
+        memo[id(self)] = result
+        for key, value in self.__dict__.items():
+            # The copy stays bound to the same client.
+            if key != "_client":
+                value = copy.deepcopy(value, memo)
+            result.__dict__[key] = value
+        return result
 
     def __eq__(self, other: Any) -> bool:
         """Compare a bound model object with another of the same type."""

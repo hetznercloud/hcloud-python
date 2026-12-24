@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 from typing import Any, NamedTuple
 from unittest import mock
 
@@ -97,6 +98,77 @@ class TestBoundModelBase:
         bound_model_b.data_model.name = "changed_name"
         assert bound_model_a != bound_model_b
         assert bound_model_a != bound_model_b.data_model
+
+    def test_copy(self, bound_model_class, client):
+        bound_model = bound_model_class(
+            client=client,
+            data={"id": 1, "name": "name", "description": "my_description"},
+        )
+
+        result = copy.copy(bound_model)
+
+        assert result is not bound_model
+        assert type(result) is type(bound_model)
+        assert result == bound_model
+        assert result.complete is True
+        assert result._client is client
+        assert result.data_model is bound_model.data_model
+        client.get_by_id.assert_not_called()
+
+    def test_deepcopy(self, bound_model_class, client):
+        bound_model = bound_model_class(
+            client=client,
+            data={"id": 1, "name": "name", "description": "my_description"},
+        )
+
+        result = copy.deepcopy({"key": [bound_model, bound_model]})["key"]
+
+        assert result[0] is not bound_model
+        assert result[0] is result[1]
+        assert type(result[0]) is type(bound_model)
+        assert result[0] == bound_model
+        assert result[0].complete is True
+        assert result[0]._client is client
+        assert result[0].data_model is not bound_model.data_model
+        client.get_by_id.assert_not_called()
+
+        # The copy has its own data model
+        result[0].data_model.name = "changed_name"
+        assert result[0].name == "changed_name"
+        assert bound_model.name == "name"
+
+    @pytest.mark.parametrize("copy_func", [copy.copy, copy.deepcopy])
+    def test_copy_incomplete_model(self, bound_model_class, client, copy_func):
+        bound_model = bound_model_class(client=client, data={"id": 101}, complete=False)
+
+        result = copy_func(bound_model)
+
+        # Copying must not fetch the model from the API
+        client.get_by_id.assert_not_called()
+        assert result.complete is False
+        assert bound_model.complete is False
+        assert result.id == 101
+
+        # The copy still fetches the missing properties on first access
+        client.get_by_id.return_value = bound_model_class(
+            client=client,
+            data={"id": 101, "name": "name", "description": "super_description"},
+        )
+        assert result.description == "super_description"
+        client.get_by_id.assert_called_once_with(101)
+        assert result.complete is True
+        assert bound_model.complete is False
+
+    def test_get_attribute_without_data_model(self, bound_model_class):
+        # The object exists without its data model while it is being rebuilt
+        # without calling __init__ (e.g. by the copy or pickle modules).
+        bound_model = bound_model_class.__new__(bound_model_class)
+
+        with pytest.raises(AttributeError):
+            _ = bound_model.data_model
+        with pytest.raises(AttributeError):
+            _ = bound_model.description
+        assert not hasattr(bound_model, "__setstate__")
 
 
 class TestResourceClientBase:
